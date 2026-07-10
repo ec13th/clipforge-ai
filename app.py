@@ -62,12 +62,14 @@ UPLOAD_DIR = os.path.join(BASE_DIR, "uploads")
 OUTPUT_DIR = os.path.join(BASE_DIR, "outputs")
 JOBS_DIR = os.path.join(BASE_DIR, "jobs")
 
-FFMPEG_DIR = os.path.join(BASE_DIR, "ffmpeg", "bin")
+# On Windows: use bundled ffmpeg/bin. On Linux (Render): ffmpeg is installed system-wide via apt-get.
+FFMPEG_DIR = os.path.join(BASE_DIR, "ffmpeg", "bin") if os.name == "nt" else ""
 
 os.makedirs(UPLOAD_DIR, exist_ok=True)
 os.makedirs(OUTPUT_DIR, exist_ok=True)
 os.makedirs(JOBS_DIR, exist_ok=True)
-os.environ["PATH"] = FFMPEG_DIR + os.pathsep + os.environ.get("PATH", "")
+if FFMPEG_DIR:
+    os.environ["PATH"] = FFMPEG_DIR + os.pathsep + os.environ.get("PATH", "")
 
 GROQ_API_KEY = os.getenv("GROQ_API_KEY", "")
 client: Optional[openai.OpenAI] = None
@@ -1467,7 +1469,10 @@ if __name__ == "__main__":
     log.info("=" * 50)
     log.info("ClipForge AI starting...")
     log.info(f"Groq API: {'connected' if client else 'NOT SET'}")
-    log.info(f"FFmpeg: {'found' if os.path.isfile(os.path.join(FFMPEG_DIR, 'ffmpeg.exe')) else 'NOT FOUND'}")
+    # Check ffmpeg availability (Windows: check exe, Linux: check via PATH)
+    import shutil
+    ffmpeg_found = os.path.isfile(os.path.join(FFMPEG_DIR, 'ffmpeg.exe')) if os.name == 'nt' else bool(shutil.which('ffmpeg'))
+    log.info(f"FFmpeg: {'found' if ffmpeg_found else 'NOT FOUND'}")
     log.info(f"Debug mode: {debug_mode}")
     log.info("Open: http://localhost:5000")
     log.info("For 24/7 background mode: run start_background.bat")

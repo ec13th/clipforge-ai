@@ -1,0 +1,54 @@
+# Environment & Secrets
+.env
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+venv/
+.venv/
+
+# FFmpeg binaries (users should install their own)
+ffmpeg/
+
+# Uploaded videos and generated clips
+uploads/
+outputs/
+
+# Database files
+*.db
+*.db-shm
+*.db-wal
+
+# Whisper model cache
+*.bin
+
+# Logs
+*.log
+*.pid
+
+# Instagram session files (contain auth tokens — keep private)
+ig_session_*.json
+
+# Zip archives
+*.zip
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Old test files
+test_gemini.py
+test_grok.py
+test_groq.py
+main.py
